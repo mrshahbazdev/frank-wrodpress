@@ -50,6 +50,7 @@ class Simbra_Team_Member extends \Elementor\Widget_Base
 }
 
 // 7. Testimonial Carousel
+/*
 class Simbra_Testimonials extends \Elementor\Widget_Base
 {
     public function get_name()
@@ -79,6 +80,7 @@ class Simbra_Testimonials extends \Elementor\Widget_Base
         <?php
     }
 }
+*/
 
 // 8. Stats Counter
 class Simbra_Stats extends \Elementor\Widget_Base

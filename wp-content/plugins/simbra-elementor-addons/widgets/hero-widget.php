@@ -13,7 +13,7 @@ class Simbra_Hero_Widget extends \Elementor\Widget_Base
 
     public function get_title()
     {
-        return esc_html__('Simbra Hero (StoryBrand)', 'simbra-addons');
+        return esc_html__('Simbra Hero', 'simbra-addons');
     }
 
     public function get_icon()
@@ -38,41 +38,76 @@ class Simbra_Hero_Widget extends \Elementor\Widget_Base
         );
 
         $this->add_control(
-            'problem_text',
+            'hero_bg',
             [
-                'label' => esc_html__('The Problem (Headline)', 'simbra-addons'),
-                'type' => \Elementor\Controls_Manager::TEXTAREA,
-                'default' => esc_html__('Confused about Fire Protection Laws?', 'simbra-addons'),
-            ]
-        );
-
-        $this->add_control(
-            'solution_text',
-            [
-                'label' => esc_html__('The Solution (Subhead)', 'simbra-addons'),
-                'type' => \Elementor\Controls_Manager::TEXTAREA,
-                'default' => esc_html__('We handle everything from extinguishers to RWA so you stay compliant.', 'simbra-addons'),
-            ]
-        );
-
-        $this->add_control(
-            'cta_text',
-            [
-                'label' => esc_html__('CTA Text', 'simbra-addons'),
-                'type' => \Elementor\Controls_Manager::TEXT,
-                'default' => esc_html__('Get Free Inspection', 'simbra-addons'),
-            ]
-        );
-
-        $this->add_control(
-            'cta_link',
-            [
-                'label' => esc_html__('CTA Link', 'simbra-addons'),
-                'type' => \Elementor\Controls_Manager::URL,
-                'placeholder' => esc_html__('https://your-link.com', 'simbra-addons'),
+                'label' => esc_html__('Background Image', 'simbra-addons'),
+                'type' => \Elementor\Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => '#',
+                    'url' => \Elementor\Utils::get_placeholder_image_src(),
                 ],
+            ]
+        );
+
+        $this->add_control(
+            'hero_title',
+            [
+                'label' => esc_html__('Main Title', 'simbra-addons'),
+                'type' => \Elementor\Controls_Manager::TEXTAREA,
+                'default' => esc_html__('Zertifizierter Brandschutz', 'simbra-addons'),
+            ]
+        );
+
+        $this->add_control(
+            'hero_tagline',
+            [
+                'label' => esc_html__('Tagline', 'simbra-addons'),
+                'type' => \Elementor\Controls_Manager::TEXTAREA,
+                'default' => esc_html__('Vorbeugender Brandschutz für Immobilienverantwortliche: modern-digital-rechtssicher', 'simbra-addons'),
+            ]
+        );
+
+        $this->add_control(
+            'hero_subtitle',
+            [
+                'label' => esc_html__('Sub Text', 'simbra-addons'),
+                'type' => \Elementor\Controls_Manager::TEXTAREA,
+                'default' => esc_html__('Ihr Partner für DIN 14675 zertifizierte Brandmeldeanlagen, Rauchabzug und kompetente Sicherheitsberatung in Deutschland.', 'simbra-addons'),
+            ]
+        );
+
+        $this->add_control(
+            'btn_1_text',
+            [
+                'label' => esc_html__('Button 1 Text', 'simbra-addons'),
+                'type' => \Elementor\Controls_Manager::TEXT,
+                'default' => esc_html__('Angebot anfordern', 'simbra-addons'),
+            ]
+        );
+
+        $this->add_control(
+            'btn_1_link',
+            [
+                'label' => esc_html__('Button 1 Link', 'simbra-addons'),
+                'type' => \Elementor\Controls_Manager::URL,
+                'default' => ['url' => '#'],
+            ]
+        );
+
+        $this->add_control(
+            'btn_2_text',
+            [
+                'label' => esc_html__('Button 2 Text', 'simbra-addons'),
+                'type' => \Elementor\Controls_Manager::TEXT,
+                'default' => esc_html__('Dienstleistungen', 'simbra-addons'),
+            ]
+        );
+
+        $this->add_control(
+            'btn_2_link',
+            [
+                'label' => esc_html__('Button 2 Link', 'simbra-addons'),
+                'type' => \Elementor\Controls_Manager::URL,
+                'default' => ['url' => '#'],
             ]
         );
 
@@ -82,23 +117,38 @@ class Simbra_Hero_Widget extends \Elementor\Widget_Base
     protected function render()
     {
         $settings = $this->get_settings_for_display();
-        $bg_image = \Simbra_Asset_Manager::get_image_url('hero-bg.png');
+        $bg_image = $settings['hero_bg']['url'];
         ?>
 
-        <div class="simbra-hero-container"
-            style="background: linear-gradient(rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9)), url('<?php echo esc_url($bg_image); ?>'); background-size: cover; background-position: center;">
-            <div class="simbra-hero-content">
-                <h1 class="simbra-headline">
-                    <?php echo $settings['problem_text']; ?>
+        <section class="simbra-hero relative overflow-hidden h-screen max-h-[800px] flex items-center"
+            style="background: linear-gradient(rgba(2,6,23,0.85), rgba(2,6,23,0.9)), url('<?php echo esc_url($bg_image); ?>') center/cover fixed;">
+            <div class="container mx-auto px-4 relative z-10 text-center">
+                <h1
+                    class="text-4xl md:text-6xl font-extrabold mb-6 text-white leading-tight drop-shadow-lg break-words hyphens-auto">
+                    <?php echo $settings['hero_title']; ?> <br>
+                    <span class="text-simbra-red">Simbra Brandschutz</span>
                 </h1>
-                <p class="simbra-subhead">
-                    <?php echo $settings['solution_text']; ?>
+                <p class="text-xl md:text-3xl text-white font-medium mb-6 max-w-4xl mx-auto drop-shadow-md">
+                    <?php echo esc_html($settings['hero_tagline']); ?>
                 </p>
-                <a href="<?php echo $settings['cta_link']['url']; ?>" class="simbra-cta-btn">
-                    <?php echo $settings['cta_text']; ?>
-                </a>
+                <p class="text-lg md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto leading-relaxed font-light">
+                    <?php echo esc_html($settings['hero_subtitle']); ?>
+                </p>
+                <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                    <a href="<?php echo esc_url($settings['btn_1_link']['url']); ?>" class="bg-simbra-red text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white
+                    hover:text-simbra-red transition duration-300 shadow-xl">
+                        <?php echo esc_html($settings['btn_1_text']); ?>
+                    </a>
+                    <a href="<?php echo esc_url($settings['btn_2_link']['url']); ?>"
+                        class="px-10 py-4 rounded-full border-2 border-white text-white font-bold hover:bg-white hover:text-simbra-navy transition duration-300 text-lg">
+                        <?php echo esc_html($settings['btn_2_text']); ?>
+                    </a>
+                </div>
             </div>
-        </div>
+
+            <!-- Bottom Curve -->
+            <div class="absolute bottom-0 left-0 w-full h-20 bg-surface rounded-t-[50%] scale-x-110"></div>
+        </section>
 
         <?php
     }
