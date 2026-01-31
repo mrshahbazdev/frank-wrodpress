@@ -1,0 +1,162 @@
+#aikb-chat-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    height: 500px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    display: none;
+    flex-direction: column;
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+#aikb-chat-widget.open {
+    display: flex;
+}
+
+#aikb-chat-header {
+    background: #0ea5e9;
+    /* Primary Color match */
+    color: #fff;
+    padding: 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#aikb-chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #0ea5e9;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    transition: transform 0.2s;
+}
+
+#aikb-chat-toggle:hover {
+    transform: scale(1.05);
+}
+
+#aikb-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8fafc;
+}
+
+.aikb-message {
+    margin-bottom: 10px;
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.aikb-message.user {
+    background: #0ea5e9;
+    color: #fff;
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.aikb-message.agent {
+    background: #e2e8f0;
+    color: #1e293b;
+    align-self: flex-start;
+}
+
+#aikb-input-area {
+    padding: 15px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+}
+
+#aikb-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+}
+
+#aikb-send {
+    background: #0ea5e9;
+    color: #fff;
+    border: none;
+    padding: 0 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#aikb-send:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.aikb-typing {
+    font-style: italic;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+#aikb-lead-form {
+    padding: 20px;
+    background: #f1f5f9;
+    margin: 10px;
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    /* Flex by default, JS will hide */
+    flex-direction: column;
+    gap: 10px;
+}
+
+#aikb-lead-form input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+#aikb-lead-submit {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.aikb-action-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 16px;
+    background: #fff;
+    color: #0ea5e9;
+    border: 1px solid #0ea5e9;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.aikb-action-btn:hover {
+    background: #0ea5e9;
+    color: #fff;
+}

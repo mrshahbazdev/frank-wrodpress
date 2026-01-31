@@ -1,0 +1,562 @@
+:root {
+    --simbra-red: #e60000;
+    /* Vivid Fire Red from Logo */
+    --simbra-navy: #020617;
+    /* Almost Black (Deep Navy) */
+    --simbra-gold: #ffcc00;
+    /* Fire Yellow/Orange */
+    --simbra-light: #f8fafc;
+    --simbra-shadow: 0 10px 30px -5px rgba(230, 0, 0, 0.15);
+    /* Red tinted shadow */
+    --simbra-hover-shadow: 0 20px 40px -5px rgba(230, 0, 0, 0.25);
+}
+
+/* Global Transitions */
+.simbra-services-grid .service-card,
+.simbra-flip-card .simbra-flip-inner,
+.pricing-card,
+.simbra-team-card,
+.simbra-faq-item,
+.simbra-trust-bar,
+.simbra-brochure-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hero Widget */
+.simbra-hero {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, var(--simbra-navy) 0%, #0f172a 100%);
+    color: #fff;
+    text-align: center;
+    border-radius: 0 0 50px 50px;
+    /* Modern curved bottom */
+    margin-bottom: 40px;
+}
+
+.simbra-hero h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.simbra-hero p {
+    font-size: 1.25rem;
+    color: #cbd5e1;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.simbra-cta-btn {
+    display: inline-block;
+    background: var(--simbra-red);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+    transition: transform 0.2s;
+}
+
+.simbra-cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.6);
+    background: #b91c1c;
+}
+
+/* Services Grid Premium */
+.simbra-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: var(--simbra-shadow);
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--simbra-hover-shadow);
+    border-color: rgba(220, 38, 38, 0.1);
+}
+
+.service-card i {
+    font-size: 3rem;
+    color: var(--simbra-red);
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    color: var(--simbra-navy);
+}
+
+/* Trust Bar */
+.simbra-trust-bar {
+    background: #fff;
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    color: #64748b;
+    flex-wrap: wrap;
+    border-radius: 16px;
+    margin: 20px 0;
+}
+
+.simbra-trust-bar span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.simbra-trust-bar span:hover {
+    opacity: 1;
+    color: var(--simbra-navy);
+    transform: scale(1.05);
+}
+
+/* Header Widget */
+.simbra-header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.simbra-header-logo img {
+    max-height: 60px;
+    /* Enforce proper height */
+    width: auto;
+    object-fit: contain;
+}
+
+.simbra-nav ul.simbra-menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.simbra-nav a {
+    text-decoration: none;
+    color: var(--simbra-navy);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 0;
+    position: relative;
+}
+
+.simbra-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: var(--simbra-red);
+    transition: width 0.3s;
+}
+
+.simbra-nav a:hover::after {
+    width: 100%;
+}
+
+.simbra-mobile-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .simbra-nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid #eee;
+    }
+
+    .simbra-nav.active {
+        display: flex;
+    }
+
+    .simbra-nav ul.simbra-menu {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .simbra-mobile-toggle {
+        display: block;
+    }
+}
+
+.simbra-cta-btn.small {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+/* FAQ Widget */
+.simbra-faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.simbra-faq-item {
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    padding: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.simbra-faq-item:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-color: #e2e8f0;
+}
+
+.simbra-faq-item summary {
+    font-weight: 700;
+    color: var(--simbra-navy);
+    list-style: none;
+    /* Hide default triangle */
+    position: relative;
+    padding-right: 20px;
+}
+
+.simbra-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.simbra-faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    font-weight: 400;
+    color: var(--simbra-red);
+}
+
+.simbra-faq-item[open] summary::after {
+    content: '-';
+}
+
+.simbra-faq-item p {
+    margin-top: 15px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Process Widget */
+.simbra-process-flow {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.simbra-step {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+}
+
+.step-num {
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    color: var(--simbra-red);
+    font-size: 24px;
+    font-weight: 800;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.2);
+    border: 2px solid var(--simbra-red);
+}
+
+.simbra-step h4 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: var(--simbra-navy);
+}
+
+.simbra-step p {
+    color: #64748b;
+}
+
+.simbra-arrow {
+    font-size: 30px;
+    color: #e2e8f0;
+    margin-top: 15px;
+}
+
+/* Flip Card - Premium */
+.simbra-flip-card {
+    perspective: 1000px;
+    height: 250px;
+    /* Taller */
+}
+
+.simbra-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy spring */
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.simbra-flip-card:hover .simbra-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.simbra-flip-front,
+.simbra-flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--simbra-shadow);
+    flex-direction: column;
+}
+
+.simbra-flip-front {
+    background: #fff;
+    color: var(--simbra-navy);
+}
+
+.simbra-flip-front h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.simbra-flip-back {
+    background: linear-gradient(135deg, var(--simbra-navy), #0f172a);
+    color: #fff;
+    transform: rotateY(180deg);
+}
+
+/* Pricing Table - Premium */
+.simbra-pricing-table {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.pricing-card {
+    flex: 1;
+    min-width: 280px;
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: var(--simbra-shadow);
+    border: 1px solid #f1f5f9;
+    position: relative;
+    overflow: hidden;
+}
+
+.pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: #e2e8f0;
+}
+
+.pricing-card.featured {
+    box-shadow: var(--simbra-hover-shadow);
+    transform: scale(1.05);
+    /* Highlight */
+    z-index: 10;
+    border: none;
+}
+
+.pricing-card.featured::before {
+    background: var(--simbra-red);
+}
+
+.pricing-card .price {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--simbra-navy);
+    margin: 20px 0;
+    letter-spacing: -1px;
+}
+
+.pricing-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.pricing-card ul li {
+    margin-bottom: 12px;
+    color: #64748b;
+}
+
+.pricing-card button {
+    background: var(--simbra-navy);
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.pricing-card.featured button {
+    background: var(--simbra-red);
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+}
+
+.pricing-card.featured button:hover {
+    background: #b91c1c;
+}
+
+/* Brochure Download - Premium */
+.simbra-brochure-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 25px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--simbra-shadow);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.simbra-brochure-card:hover {
+    box-shadow: var(--simbra-hover-shadow);
+    transform: translateY(-3px);
+}
+
+.simbra-brochure-card .icon {
+    font-size: 32px;
+    background: #fef2f2;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    color: var(--simbra-red);
+}
+
+.simbra-brochure-card .info h4 {
+    margin: 0;
+    color: var(--simbra-navy);
+}
+
+.simbra-brochure-card .info span {
+    color: #94a3b8;
+    font-size: 0.9em;
+}
+
+.simbra-brochure-card button {
+    background: var(--simbra-navy);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+/* Sticky Call Button */
+#simbra-sticky-call {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--simbra-red);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 10px 25px rgba(220, 38, 38, 0.5);
+    display: none;
+    z-index: 9990;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    #simbra-sticky-call {
+        display: flex;
+    }
+}
+
+.simbra-pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(220, 38, 38, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+    }
+}
+
+/* Extended Widgets */
+.simbra-emergency-stripe {
+    background: var(--simbra-red);
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 0.95em;
+    letter-spacing: 0.5px;
+}

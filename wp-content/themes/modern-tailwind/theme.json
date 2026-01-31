@@ -1,0 +1,59 @@
+{
+    "version": 2,
+    "settings": {
+        "appearanceTools": true,
+        "layout": {
+            "contentSize": "840px",
+            "wideSize": "1100px"
+        },
+        "color": {
+            "defaultPalette": false,
+            "palette": [
+                {
+                    "slug": "primary",
+                    "color": "#dc2626",
+                    "name": "Safety Red"
+                },
+                {
+                    "slug": "secondary",
+                    "color": "#1e293b",
+                    "name": "Navy Blue"
+                },
+                {
+                    "slug": "base",
+                    "color": "#ffffff",
+                    "name": "Base"
+                },
+                {
+                    "slug": "contrast",
+                    "color": "#0f172a",
+                    "name": "Contrast"
+                }
+            ]
+        },
+        "typography": {
+            "fontSizes": [
+                {
+                    "slug": "sm",
+                    "size": "0.875rem",
+                    "name": "Small"
+                },
+                {
+                    "slug": "base",
+                    "size": "1rem",
+                    "name": "Medium"
+                },
+                {
+                    "slug": "lg",
+                    "size": "1.125rem",
+                    "name": "Large"
+                },
+                {
+                    "slug": "xl",
+                    "size": "1.25rem",
+                    "name": "Extra Large"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #e60000;
+    --color-secondary: #020617;
+    --color-bg: #ffffff;
+    --color-surface: #f8fafc;
+  }
+
+  body {
+    @apply antialiased text-slate-800 bg-background;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold text-slate-900;
+  }
+}

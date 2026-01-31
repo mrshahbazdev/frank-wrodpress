@@ -1,0 +1,26 @@
+/* Admin Tabs */
+.simbra-nav-tab-wrapper {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0;
+}
+
+.simbra-settings-section {
+    display: none;
+    /* Hidden by default, JS toggles this */
+}
+
+/* Image Upload Preview */
+.simbra-img-preview img {
+    max-width: 150px;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    padding: 2px;
+    background: #fff;
+    margin-bottom: 10px;
+}
+
+.simbra-upload-wrapper {
+    margin-top: 5px;
+}
