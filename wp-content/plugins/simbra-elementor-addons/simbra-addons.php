@@ -51,6 +51,10 @@ final class Simbra_Elementor_Addons
         require_once(__DIR__ . '/widgets/header-widget.php');
         require_once(__DIR__ . '/widgets/faq-widget.php');
         require_once(__DIR__ . '/widgets/process-widget.php');
+        require_once(__DIR__ . '/widgets/about-widget.php');
+        require_once(__DIR__ . '/widgets/cta-widget.php');
+        require_once(__DIR__ . '/widgets/footer-widget.php');
+        require_once(__DIR__ . '/widgets/testimonials-widget.php');
 
         // Extended Packs
         require_once(__DIR__ . '/widgets/extended/widget-pack-1.php');
@@ -65,6 +69,10 @@ final class Simbra_Elementor_Addons
         $widgets_manager->register(new \Simbra_Header_Widget());
         $widgets_manager->register(new \Simbra_FAQ_Widget());
         $widgets_manager->register(new \Simbra_Process_Widget());
+        $widgets_manager->register(new \Simbra_About_Widget());
+        $widgets_manager->register(new \Simbra_CTA_Widget());
+        $widgets_manager->register(new \Simbra_Footer_Widget());
+        $widgets_manager->register(new \Simbra_Testimonials_Widget());
 
         // Register Extended (Pack 1)
         $widgets_manager->register(new \Simbra_Emergency_Stripe());
@@ -75,7 +83,7 @@ final class Simbra_Elementor_Addons
 
         // Register Extended (Pack 2)
         $widgets_manager->register(new \Simbra_Team_Member());
-        $widgets_manager->register(new \Simbra_Testimonials());
+        // $widgets_manager->register(new \Simbra_Testimonials()); // Replaced by Simbra_Testimonials_Widget
         $widgets_manager->register(new \Simbra_Stats());
         $widgets_manager->register(new \Simbra_Partners());
         $widgets_manager->register(new \Simbra_Jobs());
